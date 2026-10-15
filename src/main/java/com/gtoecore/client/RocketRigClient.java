@@ -91,12 +91,21 @@ public final class RocketRigClient {
             replaced++;
         }
 
+        // ── 返回舱（lander）：按来源火箭 tier 选 OBJ ──
+        EntityType<?> landerType = BuiltInRegistries.ENTITY_TYPE
+                .getOptional(new ResourceLocation("ad_astra", "lander")).orElse(null);
+        if (landerType != null && copy.containsKey(landerType)) {
+            copy.put(landerType, new LanderRigRenderer(event.getContext()));
+            LOGGER.info("[gtoecore] lander FORCE-REPLACED: now com.gtoecore.client.LanderRigRenderer (tier-aware)");
+            replaced++;
+        }
+
         if (replaced > 0) {
             // ⚠ 1.20.1 里 EntityRenderDispatcher.renderers 是 public 非 final 字段
             //    （`public Map<EntityType<?>, EntityRenderer<?>> renderers`），
             //    直接换掉整张表即可 —— 不依赖任何注册顺序，也不依赖字段名反射。
             dispatcher.renderers = copy;
-            LOGGER.info("[gtoecore] {} rocket renderer(s) take over ad_astra models", replaced);
+            LOGGER.info("[gtoecore] {} ad_astra renderer(s) take over models", replaced);
         }
     }
 }
