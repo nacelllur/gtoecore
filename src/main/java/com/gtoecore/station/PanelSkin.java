@@ -107,7 +107,18 @@ public enum PanelSkin {
      * 480×480 方窗后套上与前两张梗图同样的金属画框，所以三张的画框物理宽度一致。
      * 周期同样是 5 格。贴图四边都是框，因此图案在边界处断开是设计要的效果。</p>
      */
-    MEME_ETA("meme_eta", "hull_viewport_inner_meme_eta", 1, 5);
+    MEME_ETA("meme_eta", "hull_viewport_inner_meme_eta", 1, 5),
+
+    /**
+     * 视频皮肤：从桌面的 {@code Video Project.mp4}（30s / 1080×1080 / 30fps）
+     * 均匀采样 24 帧制成的动态帧图集。
+     *
+     * <p>每帧 384×384（6 格 × 64 px），纵向堆叠成 384×9216 的大图。
+     * 贴图覆盖 6 格（默认周期），每帧 3 刻 ⇒ 24 × 3 = 72 刻 = 3.6 秒一轮
+     * （原视频 30 秒，采样后加速约 8 倍——正好适合循环播放）。
+     * 帧间交叉淡化由渲染器自动处理。</p>
+     */
+    VIDEO("video", "hull_viewport_inner_video", 24, 3.0F, 6);
 
     /** 默认 UV 世界周期（格）：贴图覆盖 PERIOD×PERIOD 格。 */
     public static final int DEFAULT_PERIOD = 6;
