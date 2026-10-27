@@ -107,18 +107,7 @@ public enum PanelSkin {
      * 480×480 方窗后套上与前两张梗图同样的金属画框，所以三张的画框物理宽度一致。
      * 周期同样是 5 格。贴图四边都是框，因此图案在边界处断开是设计要的效果。</p>
      */
-    MEME_ETA("meme_eta", "hull_viewport_inner_meme_eta", 1, 5),
-
-    /**
-     * 视频皮肤：从桌面的 {@code Video Project.mp4}（30s / 1080×1080 / 30fps）
-     * 尽可能多地采样帧制成的动态帧图集。
-     *
-     * <p>MC 贴图高度上限 16384 像素，每帧 384px ⇒ 最多 42 帧（已取满）。
-     * 42 帧覆盖原视频 30 秒中的均匀采样点，每帧 3 刻 ⇒ 42 × 3 = 126 刻 = 6.3 秒一轮
-     * （采样间隔 ≈ 0.72s，比原始 30fps 慢但信息量最大化）。
-     * 帧间交叉淡化由渲染器自动处理。</p>
-     */
-    VIDEO("video", "hull_viewport_inner_video", 42, 3.0F, 6);
+    MEME_ETA("meme_eta", "hull_viewport_inner_meme_eta", 1, 5);
 
     /** 默认 UV 世界周期（格）：贴图覆盖 PERIOD×PERIOD 格。 */
     public static final int DEFAULT_PERIOD = 6;
