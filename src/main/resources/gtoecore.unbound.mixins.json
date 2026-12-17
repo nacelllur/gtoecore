@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.gtoecore.mixin.unbound",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ShipBlindMixin",
+    "BeltFlightLookaheadMixin",
+    "RealmTravelLookaheadMixin",
+    "StarBoundsLookaheadMixin"
+  ]
+}
