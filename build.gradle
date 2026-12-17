@@ -40,6 +40,7 @@ dependencies {
 jar {
     manifest {
         attributes([
+                'MixinConfigs'          : 'gtoecore.unbound.mixins.json',
                 'Specification-Title'   : 'gtoecore',
                 'Specification-Vendor'  : 'gtoecore',
                 'Specification-Version' : '1',
